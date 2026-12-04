@@ -29,6 +29,7 @@ Under development using Godot 4.7.2.
 * `IVTimekeeper.time_limiter` lets a project hold the clock each frame at the latest time its own work allows, so the simulator runs slower rather than ahead of server threads that fall behind. New `IVCoreSettings.allow_maximum_speed` adds a Maximum speed after the project's own in debug builds, paced by the limiter alone (`IVSpeedManager.is_maximum_speed()`, text key `TXT_MAXIMUM_SPEED`).
 * German translation: a `de` column in Core's text CSVs, which IVLanguageManager offers as "Deutsch (de)", and German Wikipedia page titles (`de.wikipedia`) in Core's tables, which IVWikiManager uses when a project loads that field.
 * `IVSBGFinisher.disable_sbg_orbits_visual` and `disable_sbg_positions_visual` leave out Core's visuals for a project that draws its small-body groups itself; such visuals may follow members that `IVSmallBodiesGroup.append_data()` adds after the group enters the tree (`group_appended`).
+* Hooks for a project that draws the scene in a spectral band other than V, such as thermal infrared, from the star field's magnitudes to the surface shaders' new spectral-band uniforms; each changes nothing until set (see *Another band* under *A project's own lighting* in [PHOTOMETRIC_MODEL.md](PHOTOMETRIC_MODEL.md)).
 * `IVTree.get_persist_mode()` reads an object's persist mode as the Save plugin does, including the plugin's new `PERSIST_MODE_OVERRIDE`, and `IVTree.free_procedural_nodes_recursive()` now uses it.
 
 ### Changed
