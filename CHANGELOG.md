@@ -31,8 +31,10 @@ Under development using Godot 4.7.2.
 * `IVSBGFinisher.disable_sbg_orbits_visual` and `disable_sbg_positions_visual` leave out Core's visuals for a project that draws its small-body groups itself; such visuals may follow members that `IVSmallBodiesGroup.append_data()` adds after the group enters the tree (`group_appended`).
 * Hooks for a project that draws the scene in a spectral band other than V, such as thermal infrared, from the star field's magnitudes to the surface shaders' new spectral-band uniforms; each changes nothing until set (see *Another band* under *A project's own lighting* in [PHOTOMETRIC_MODEL.md](PHOTOMETRIC_MODEL.md)).
 * `IVTree.get_persist_mode()` reads an object's persist mode as the Save plugin does, including the plugin's new `PERSIST_MODE_OVERRIDE`, and `IVTree.free_procedural_nodes_recursive()` now uses it.
+* The editor plugin installs a project's own asset bundles beside ivoyager_assets, each from a public URL or a zip file on the developer's computer, listed in `ivoyager_core.cfg`'s new section `[core_assets]` (see `ivoyager_override_template.cfg`).
 
 ### Changed
+* [Project breaking] Section `[ivoyager_assets]` of `ivoyager_core.cfg` becomes entry `ivoyager_assets` of `[core_assets]`. A project that set `disable_asset_loader=true` sets `ivoyager_assets={}` under `[core_assets]` in its override instead.
 * [API breaking] New IVBodyProximityMonitor replaces IVSleepManager and its `hide_on_sleep`, and takes over HUD visibility and mouse targets from `IVBody._process` (see *Proximity sleep* in [GRAPHICS_PROFILING.md](GRAPHICS_PROFILING.md)). A `can_sleep` body now sleeps only while it neither draws anything nor shows a HUD the user has switched on; a project driving its own camera holds its target awake with `pin_awake()`. A project that removed `SleepManager` to turn sleep off sets new `IVCoreSettings.apply_body_sleep` false instead; the monitor itself must stay, since without it no HUD shows and nothing can be hovered.
 * Moon HUDs now show wherever their orbits are visually separate, including from other planets' systems, where sleep used to hide them.
 * Body mouse-over: a body's disc or point is hoverable at exactly its drawn size (`IVWorldController.min_click_radius` now 0), its name and symbol wherever they are drawn, and IVWorldController settles one target per frame so a body in front of another can be hovered and a hidden label cannot.
@@ -50,6 +52,7 @@ Under development using Godot 4.7.2.
 * `IMAGE_ENHANCEMENT_EXPLORATION.md`; its findings are summarized in VISUAL_MODEL.md, "Close-range detail".
 
 ### Fixed
+* A failed assets download, such as a 404, was reported as an unreadable zip archive and left the download in the temp directory, and a successful install ended in a script error as the editor restarted.
 * Core's `views.tsv` named its time-direction column `is_reversed` where IVTableViewBuilder reads `reversed_time`, so a default view could not set reversed time.
 * Sleeping moons shadowed their planets from frozen positions, the planetary-mass moons drew no point of light from outside their planet's system, and a followed spacecraft entering a planet's system (New Horizons at Pluto) left that system's moons asleep.
 * A body reparenting under the camera without a handoff (a spacecraft trajectory segment switch) did not emit `IVGlobal.camera_tree_changed`, so camera-point eclipses and IVDynamicLight kept the old star orbiter; IVCamera now re-emits it.
