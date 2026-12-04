@@ -26,10 +26,8 @@ render_mode skip_vertex_transform, ambient_light_disabled;
 // job: resample the albedo and normal maps BICUBIC (C2-continuous) so the magnified
 // map reads smooth instead of blocky. It also hosts the analytic ring-shadow term (see
 // _sun_occlusion.gdshaderinc), enabled per body by its IVRings node; off by default.
-// No synthesized or sharpened detail is added — that was
-// explored on the Moon and intentionally dropped (see IMAGE_ENHANCEMENT_EXPLORATION.md in the
-// plugin root for what was tried, why it didn't pay off, and the directions that would:
-// offline super-resolution of the source maps, and structure-guided shader synthesis).
+// No synthesized or sharpened detail is added, on purpose: see VISUAL_MODEL.md,
+// "Close-range detail".
 //
 // Named in a shells.tsv "shader" column: on a surface-class row (the default for
 // rocky/desert/gas-giant/etc.), or per-body in a SHELL_<body>_SURFACE shell-0 row.
